@@ -21,7 +21,7 @@ const next = document.querySelector("#pattern-next");
 const status = document.querySelector("#result-status");
 const groups = document.querySelector("#result-groups");
 const sort = document.querySelector("#result-sort");
-const tiles = form.querySelectorAll(".tile");
+const updateRackTiles = bindRackTiles(input);
 const count = new Intl.NumberFormat("en");
 const ready = "Enter a rack to see its playable words.";
 let request;
@@ -49,24 +49,6 @@ function clearError() {
   rackError.textContent = "";
   optionsError.textContent = "";
   form.querySelectorAll('[aria-invalid="true"]').forEach(field => field.removeAttribute("aria-invalid"));
-}
-
-function previewRack(value) {
-  const {id, locale, tile_points: points} = lexiconPicker.current;
-  const legacy = id === "en-local";
-  const trimmed = value.trim();
-  const rack = (legacy ? trimmed : trimmed.normalize())[Symbol.iterator]();
-  for (const tile of tiles) {
-    const {value: character = ""} = rack.next();
-    let letter = "";
-    if (character === "?") letter = character;
-    else if (legacy ? /^[A-Za-z]$/.test(character) : /^\p{L}$/u.test(character)) {
-      const upper = character.toLocaleUpperCase(locale);
-      if (!points || Object.hasOwn(points, upper)) letter = /^\p{L}$/u.test(upper) ? upper : character;
-    }
-    tile.textContent = letter;
-    tile.toggleAttribute("data-blank", letter === "?");
-  }
 }
 
 function addResultSection(results, title) {
@@ -155,7 +137,7 @@ function resetResults() {
   request = undefined;
   setBusy(false);
   clearError();
-  previewRack(input.value);
+  updateRackTiles();
   groups.replaceChildren();
   showStatus(ready);
 }
@@ -197,7 +179,6 @@ async function searchRack(page = 1, reset = true) {
   const current = new AbortController();
   request = current;
   clearError();
-  previewRack(input.value);
   if (reset) {
     shown = undefined;
     groups.replaceChildren();

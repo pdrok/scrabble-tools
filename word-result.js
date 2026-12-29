@@ -111,5 +111,10 @@ function createWordResult({word, points, blanks = [], tile, base_start, base_len
     note.textContent = {letter: "Tile in rack", blank: "Needs a blank", unavailable: "Not in rack"}[tile];
     item.append(note);
   }
+  const length = letterCount(word);
+  const detail = document.createElement("small");
+  detail.className = "word-detail";
+  detail.textContent = `${length} ${length === 1 ? "letter" : "letters"}${blanks.length && !tile ? ` · ${blanks.length} ${blanks.length === 1 ? "blank" : "blanks"}` : ""}`;
+  item.append(detail);
   return item;
 }

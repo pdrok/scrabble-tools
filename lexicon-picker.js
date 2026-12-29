@@ -107,3 +107,45 @@ window.lexiconPicker = (() => {
 
   return {get current() { return current; }, ready};
 })();
+
+function bindRackTiles(input) {
+  const rack = input.form.querySelector(".tiles");
+  const summary = input.form.querySelector(".tile-summary");
+  const faces = Array.from({length: 7}, () => {
+    const tile = document.createElement("span");
+    tile.className = "tile";
+    const glyph = document.createElement("bdi");
+    const points = document.createElement("small");
+    points.className = "face-value";
+    tile.append(glyph, points);
+    rack.append(tile);
+    return tile;
+  });
+  function update() {
+    const {id, locale, letters, scoring, tile_points: points} = lexiconPicker.current;
+    const legacy = id === "en-local";
+    const trimmed = input.value.trim();
+    const tiles = (legacy ? trimmed : trimmed.normalize("NFC"))[Symbol.iterator]();
+    rack.lang = locale;
+    const values = [];
+    for (const face of faces) {
+      const {value: character = ""} = tiles.next();
+      let glyph = "";
+      if (letters && character === "?") glyph = character;
+      else if (letters && (legacy ? /^[A-Za-z]$/.test(character) : /^\p{L}$/u.test(character))) {
+        const upper = character.toLocaleUpperCase(locale);
+        if (!points || Object.hasOwn(points, upper)) glyph = /^\p{L}$/u.test(upper) ? upper : character;
+      }
+      const blank = glyph === "?";
+      const value = scoring && glyph ? (blank ? 0 : points?.[glyph] ?? "") : "";
+      face.firstElementChild.textContent = glyph;
+      face.lastElementChild.textContent = value;
+      if (value !== "") values.push(`${blank ? "blank" : glyph}: ${value} ${value === 1 ? "point" : "points"}`);
+      face.toggleAttribute("data-tile", Boolean(glyph));
+      face.toggleAttribute("data-blank", blank);
+    }
+    summary.textContent = values.length ? `Tile values: ${values.join("; ")}.` : "";
+  }
+  lexiconPicker.ready.then(update);
+  return update;
+}

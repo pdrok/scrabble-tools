@@ -5,6 +5,7 @@ const center = 112;
 const grid = document.querySelector("#board-grid");
 const form = document.querySelector("#board-form");
 const rack = document.querySelector("#board-rack");
+const updateRackTiles = bindRackTiles(rack);
 const solveButton = document.querySelector("#solve-board");
 const letter = document.querySelector("#board-letter");
 const squareName = document.querySelector("#square-name");
@@ -325,7 +326,10 @@ form.addEventListener("submit", event => {
   resetResults();
   findMoves();
 });
-rack.addEventListener("input", resetResults);
+rack.addEventListener("input", () => {
+  updateRackTiles();
+  resetResults();
+});
 jumpToRack.addEventListener("click", event => {
   event.preventDefault();
   rack.focus();
@@ -397,6 +401,7 @@ document.addEventListener("lexiconchange", () => {
       panToSquare(selected);
     }
   }
+  updateRackTiles();
   refreshControls();
   if (game.board) loadLayout();
 });

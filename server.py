@@ -41,12 +41,15 @@ ASSETS = {
     "/": ("index.html", "text/html"),
     "/dictionary": ("dictionary.html", "text/html"),
     "/board": ("board.html", "text/html"),
+    "/how-to-play": ("how-to-play.html", "text/html"),
     "/board.js": ("board.js", "text/javascript"),
     "/styles.css": ("styles.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
     "/dictionary.js": ("dictionary.js", "text/javascript"),
     "/word-result.js": ("word-result.js", "text/javascript"),
     "/lexicon-picker.js": ("lexicon-picker.js", "text/javascript"),
+    "/fonts/barlow-condensed.woff2": ("fonts/barlow-condensed.woff2", "font/woff2"),
+    "/fonts/share-tech-mono.woff2": ("fonts/share-tech-mono.woff2", "font/woff2"),
 }
 
 
@@ -239,7 +242,7 @@ class RackHandler(BaseHTTPRequestHandler):
 
     def send_bytes(self, status, content_type, body):
         self.send_response(status)
-        self.send_header("Content-Type", f"{content_type}; charset=utf-8")
+        self.send_header("Content-Type", content_type if content_type == "font/woff2" else f"{content_type}; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()

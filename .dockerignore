@@ -8,9 +8,15 @@
 !index.html
 !dictionary.html
 !board.html
+!how-to-play.html
 !styles.css
 !app.js
 !dictionary.js
 !board.js
 !word-result.js
 !lexicon-picker.js
+!fonts/
+!fonts/barlow-condensed.woff2
+!fonts/share-tech-mono.woff2
+!fonts/barlow-condensed-OFL.txt
+!fonts/share-tech-mono-OFL.txt

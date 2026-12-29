@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#060405">
   <title>Scrabble Rack Finder</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
@@ -19,6 +19,7 @@
       <a href="/" aria-current="page">Rack finder</a>
       <a href="/dictionary">Word finder</a>
       <a href="/board">Board solver</a>
+      <a href="/how-to-play">How to Play</a>
     </nav>
   </header>
   <main class="workspace lookup-workspace shell" id="main">
@@ -37,23 +38,21 @@
       <p class="result-status" data-state="empty">Rack and pattern searches aren’t available for this word list. You can still check words and find fragments in <a href="/dictionary">Word Finder</a>.</p>
       <p id="rack-unsupported-reason" class="search-hint"></p>
     </div>
-    <form class="lookup-form rack-search" id="rack-form" action="/api/words">
+    <div class="lookup-layout">
+    <form class="lookup-form rack-search work-panel" id="rack-form" action="/api/words">
       <div class="search-fields">
         <div class="search-field">
           <label for="rack">Your rack</label>
           <input id="rack" name="rack" type="text" autocomplete="off" autocapitalize="characters"
-            spellcheck="false" enterkeyhint="search" aria-describedby="rack-hint" data-lexicon-language dir="auto"
+            spellcheck="false" enterkeyhint="search" aria-describedby="rack-hint rack-tile-summary" data-lexicon-language dir="auto"
             aria-errormessage="rack-error">
         </div>
         <button class="primary" id="find-words" type="submit">Find words</button>
       </div>
       <p id="rack-error" class="search-error" role="alert"></p>
       <div class="rack-details">
-        <div class="tiles" aria-hidden="true">
-          <span class="tile"></span><span class="tile"></span><span class="tile"></span>
-          <span class="tile"></span><span class="tile"></span><span class="tile"></span>
-          <span class="tile"></span>
-        </div>
+        <div class="tiles" aria-hidden="true"></div>
+        <p class="tile-summary visually-hidden" id="rack-tile-summary"></p>
         <p id="rack-hint" class="search-hint">1–7 tiles. Use <kbd>?</kbd> for a blank (up to two).<span data-blank-only-hint></span></p>
       </div>
       <details class="rack-options">
@@ -112,6 +111,7 @@
       <div id="result-groups"></div>
       <noscript><p>Enable JavaScript to see the results on this page.</p></noscript>
     </section>
+    </div>
   </main>
 </body>
 </html>
