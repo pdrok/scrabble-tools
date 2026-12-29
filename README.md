@@ -16,11 +16,13 @@ This repository and its Docker image contain no dictionary data. Use Python **3.
   python3 -B bootstrap_dictionary.py data/enable2k.txt
   ```
 
-The app calls the default English list **Local dictionary**, regardless of which source you supply. Keep your source, license notices, and generated files local. The default list determines accepted spellings, not tournament eligibility.
+The project owner obtained dictionary data from [Kamil Mielnik’s scrabble-dictionaries archive](https://github.com/kamilmielnik/scrabble-dictionaries), which aggregates word lists from multiple sources. Check each list’s terms before using or redistributing it; inclusion in the archive does not grant blanket redistribution rights. Keep your source, license notices, and generated files local.
+
+The app calls the default English list **Local dictionary**, regardless of which source you supply. The original local English list’s edition is unverified. The default list determines accepted spellings, not tournament eligibility.
 
 ### Optional: add other word lists
 
-Get permitted files from their respective publishers or licensed distributors. The [scrabble-dictionaries manifest and source links](https://github.com/kamilmielnik/scrabble-dictionaries/tree/f5390ebf98e407b5f0022c4058510e43bbb8f3b9) document the supported archive layout; the archive is not a blanket license for its contents. Keep only lists you are allowed to use, with matching rows in the archive’s `README.md`. The importer matches that manifest to the `.txt` files in language subdirectories. For a one-list example, given the ENABLE2K download above:
+The optional multilingual importer uses the scrabble-dictionaries format: a manifest in `README.md` and matching `.txt` files in language subdirectories. See the archive’s [manifest and source links](https://github.com/kamilmielnik/scrabble-dictionaries/tree/f5390ebf98e407b5f0022c4058510e43bbb8f3b9) for the layout. Get permitted files from their respective publishers or licensed distributors and keep only the matching manifest rows. For a one-list example, given the ENABLE2K download above:
 
 ```sh
 mkdir -p data/word-lists/english
