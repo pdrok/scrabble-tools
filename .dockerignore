@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!server.py
+!board_solver.py
+!lexicon_search.py
+!lexicon_store.py
+!tile_rules.py
+!index.html
+!dictionary.html
+!board.html
+!styles.css
+!app.js
+!dictionary.js
+!board.js
+!word-result.js
+!lexicon-picker.js

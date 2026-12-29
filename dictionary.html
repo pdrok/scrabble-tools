@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <title>Word Finder · Scrabble Tools</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/lexicon-picker.js" defer></script>
+  <script src="/word-result.js" defer></script>
+  <script src="/dictionary.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead shell lookup-workspace">
+    <span class="masthead-name">Scrabble tools</span>
+    <nav class="tool-nav" aria-label="Scrabble tools">
+      <a href="/">Rack finder</a>
+      <a href="/dictionary" aria-current="page">Word finder</a>
+      <a href="/board">Board solver</a>
+    </nav>
+  </header>
+  <main class="workspace lookup-workspace shell" id="main">
+    <header class="intro">
+      <div><h1>Word Finder</h1><p>Check a spelling, extend a word, or look up one-letter hooks.</p></div>
+      <div class="lexicon-control">
+        <label for="lexicon-select">Word list</label>
+        <select id="lexicon-select" aria-describedby="lexicon-source" disabled>
+          <optgroup label="English"><option value="en-local">English — Local dictionary</option></optgroup>
+        </select>
+        <p id="lexicon-source" class="word-list-source">Local dictionary, edition unverified</p>
+        <p id="lexicon-status" class="search-hint visually-hidden" role="status"></p>
+      </div>
+    </header>
+    <form class="lookup-form dictionary-search" id="dictionary-form" action="/api/dictionary">
+      <fieldset class="dictionary-mode">
+        <legend>Lookup mode</legend>
+        <label><input type="radio" name="mode" value="search" checked> Find words</label>
+        <label><input type="radio" name="mode" value="exact"> Exact word check</label>
+        <label id="hooks-mode"><input type="radio" name="mode" value="hooks"> Hooks</label>
+      </fieldset>
+      <p id="dictionary-unsupported" class="search-hint mode-note" role="status" hidden>Exact and fragment searches are available. This list doesn’t support racks, hooks, or two-letter lists.<span id="dictionary-unsupported-reason"></span></p>
+      <div class="search-fields">
+        <div class="search-field">
+          <label for="dictionary-query" id="dictionary-query-label">Word or fragment</label>
+          <input id="dictionary-query" name="q" type="text" autocomplete="off" spellcheck="false" data-lexicon-language dir="auto"
+            enterkeyhint="search" aria-describedby="dictionary-hint" aria-errormessage="dictionary-error">
+          <div class="field-note">
+            <p id="dictionary-error" class="search-error" role="alert"></p>
+            <p id="dictionary-hint" class="search-hint">A–Z letters only.</p>
+          </div>
+        </div>
+        <div class="search-field" id="extension-field">
+          <label for="extension-rack"><span id="extension-rack-label">Rack to extend with</span> <span class="optional">(optional)</span></label>
+          <input id="extension-rack" name="rack" type="text" autocomplete="off" spellcheck="false" data-lexicon-language dir="auto"
+            enterkeyhint="search" aria-describedby="extension-rules" aria-errormessage="extension-error">
+          <div class="field-note">
+            <p id="extension-error" class="search-error" role="alert"></p>
+            <p id="extension-rules" class="search-hint"><span id="extension-purpose">Adds tiles at either end.</span> Up to 7 tiles; <kbd>?</kbd> for a blank (up to two).<span data-blank-only-hint></span></p>
+          </div>
+        </div>
+        <button type="submit" class="primary" id="dictionary-search">Search dictionary</button>
+      </div>
+    </form>
+    <div class="quick-lists" id="dictionary-quick-lists">
+      <h2>Browse word lists</h2>
+      <div class="word-list-shortcuts" role="group" aria-label="Browse local word lists">
+        <button type="button" data-word-list="two-letter" aria-pressed="false">Two-letter words</button>
+        <button type="button" data-word-list="q-without-u" aria-pressed="false">Q without U</button>
+      </div>
+    </div>
+
+    <section class="results dictionary-results" aria-labelledby="dictionary-results-title">
+      <header class="results-header">
+        <h2 id="dictionary-results-title">Dictionary matches</h2>
+        <label class="result-sort" id="dictionary-sort" for="result-sort">Sort by
+          <select id="result-sort" data-unscored-sort="az">
+            <option value="points">Points</option>
+            <option value="length">Length</option>
+            <option value="az" selected>A–Z</option>
+          </select>
+        </label>
+      </header>
+      <p id="dictionary-status" class="result-status" role="status" data-state="idle">Enter a word or fragment to search.</p>
+      <p class="score-note" id="dictionary-score-note" hidden></p>
+      <p class="score-note" id="extension-key" hidden>Underlines mark added letters. Dashed letters are blanks<span id="extension-blank-points"> (0 points)</span>.</p>
+      <nav class="pagination" id="dictionary-pagination" aria-label="Dictionary result pages" hidden>
+        <div class="page-buttons">
+          <button type="button" id="previous-page">Previous</button>
+          <button type="button" id="next-page">Next</button>
+        </div>
+        <form id="page-form">
+          <label for="page-number">Go to page</label>
+          <input type="number" id="page-number" min="1" step="1" required inputmode="numeric">
+          <button type="submit" id="go-page">Go</button>
+        </form>
+      </nav>
+      <p id="page-error" class="result-status" data-error role="alert" hidden></p>
+      <div id="dictionary-groups"></div>
+      <noscript><p>Enable JavaScript to see the results on this page.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

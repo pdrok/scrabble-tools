@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <title>Board Solver · Scrabble Tools</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/lexicon-picker.js" defer></script>
+  <script src="/board.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <span class="masthead-name">Scrabble tools</span>
+    <nav class="tool-nav" aria-label="Scrabble tools">
+      <a href="/">Rack finder</a>
+      <a href="/dictionary">Word finder</a>
+      <a href="/board" aria-current="page">Board solver</a>
+    </nav>
+  </header>
+  <main class="workspace shell" id="main">
+    <header class="intro">
+      <div><h1>Board Solver</h1><p>Enter a position and rack to find and score legal plays.</p></div>
+      <div class="lexicon-control">
+        <label for="lexicon-select">Word list</label>
+        <select id="lexicon-select" aria-describedby="lexicon-source" disabled>
+          <optgroup label="English"><option value="en-local">English — Local dictionary</option></optgroup>
+        </select>
+        <p id="lexicon-source" class="word-list-source">Local dictionary, edition unverified</p>
+        <p id="lexicon-status" class="search-hint visually-hidden" role="status"></p>
+      </div>
+    </header>
+    <div id="board-unsupported" role="status" hidden>
+      <p class="result-status" data-state="empty">Board solving isn’t available for this word list. Choose another list to solve a board, or <a href="/dictionary">look up words</a> in this list.</p>
+      <p id="board-unsupported-reason" class="search-hint"></p>
+    </div>
+    <div class="board-layout" id="board-workspace">
+      <section class="board-editor" aria-labelledby="board-title">
+        <header class="results-header">
+          <h2 id="board-title">Board position</h2>
+          <div class="board-jumps">
+            <a id="jump-to-rack" href="#board-rack">Go to rack</a>
+            <button id="board-center" type="button" disabled>Go to H8</button>
+          </div>
+        </header>
+        <div class="board-controls" id="board-controls" hidden>
+          <label class="square-control" for="board-letter">Square <strong id="square-name">H8</strong>
+            <input id="board-letter" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" data-lexicon-language dir="auto" aria-label="Letter for H8" aria-describedby="board-help">
+          </label>
+          <button type="button" id="erase-square">Erase</button>
+          <button type="button" id="mark-blank" aria-pressed="false">Mark as blank</button>
+          <label class="direction-control" for="entry-direction">Advance <select id="entry-direction"><option>Across</option><option>Down</option></select></label>
+        </div>
+        <p id="board-help" class="board-help">Select a square or use arrow keys. Type to place; Shift + letter places a blank, Delete erases.</p>
+        <div class="preview-line">
+          <p id="preview-status" class="board-help" role="status"></p>
+          <a id="back-to-plays" href="#board-results-title" hidden>Back to plays</a>
+        </div>
+        <p id="board-init" class="result-status" role="status" data-state="loading">Loading the board…</p>
+        <div class="board-scroll" hidden>
+          <table class="scrabble-board" id="board-grid" role="grid" aria-label="Scrabble board" aria-describedby="board-help"></table>
+        </div>
+        <p class="board-pan board-help">Swipe sideways for more columns.</p>
+        <div class="board-key" aria-label="Board key">
+          <span><b class="premium-key dl">DL</b> Double letter</span><span><b class="premium-key tl">TL</b> Triple letter</span>
+          <span><b class="premium-key dw">DW</b> Double word</span><span><b class="premium-key tw">TW</b> Triple word</span>
+        </div>
+        <p class="board-help">Solid tiles are entered; <b>+</b> marks a preview. Dashed borders mark blanks (0 points).</p>
+        <noscript><p>Enable JavaScript to enter tiles and solve the board.</p></noscript>
+      </section>
+      <div class="board-sidebar">
+        <form class="lookup-form board-rack-form" id="board-form">
+          <div class="search-fields">
+            <div class="search-field">
+              <label for="board-rack">Your rack</label>
+              <input id="board-rack" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" data-lexicon-language dir="auto" aria-describedby="board-rack-hint" aria-errormessage="board-error" enterkeyhint="go">
+            </div>
+            <button class="primary" type="submit" id="solve-board" disabled>Solve board</button>
+          </div>
+          <p id="board-rack-hint" class="search-hint">1–7 tiles. Up to two <kbd>?</kbd> blanks. Leave the grid empty for an opening move.<span data-blank-only-hint></span></p>
+        </form>
+        <section class="results board-results" aria-labelledby="board-results-title">
+          <header class="results-header">
+            <h2 id="board-results-title" tabindex="-1">Legal plays</h2>
+            <div class="preview-actions" id="preview-actions" hidden>
+              <button type="button" id="view-preview">View on board</button>
+              <button type="button" id="clear-preview">Clear preview</button>
+            </div>
+          </header>
+          <p class="result-status" id="board-status" role="status" data-state="idle">Add your rack to see legal plays ranked by score.</p>
+          <p class="result-status" id="board-error" role="alert" hidden></p>
+          <nav class="pagination" id="board-pagination" aria-label="Board result pages" hidden>
+            <div class="page-buttons"><button id="board-previous" type="button">Previous</button><button id="board-next" type="button">Next</button></div>
+            <form id="board-page-form">
+              <label for="board-page-number">Go to page</label>
+              <input type="number" id="board-page-number" min="1" step="1" required inputmode="numeric">
+              <button type="submit">Go</button>
+            </form>
+          </nav>
+          <ol class="board-moves" id="board-moves" aria-label="Ranked plays"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

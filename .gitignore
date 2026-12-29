@@ -1,0 +1,26 @@
+# Local dictionaries, generated databases, and import workspaces
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+/.lexicons.sqlite-*/
+/dictionary.txt
+/enable2k.txt
+/data/
+/wordlists/
+/scrabble-dictionaries*/
+/scrabble-dictionaries*.zip
+
+# Local settings and tooling output
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.coverage
+htmlcov/
+.DS_Store
+/.impeccable/*
+!/.impeccable/design.json

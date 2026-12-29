@@ -1,0 +1,14 @@
+services:
+  scrabble:
+    build: .
+    # Match the owner of the private host catalog; these defaults are for the local workspace.
+    user: "${SCRABBLE_UID:-501}:${SCRABBLE_GID:-20}"
+    ports:
+      - "127.0.0.1:${SCRABBLE_PORT:-8000}:8000"
+    volumes:
+      - type: bind
+        source: "${SCRABBLE_DICTIONARY_DB:-./dictionary.sqlite}"
+        target: /app/dictionary.sqlite
+        read_only: true
+        bind:
+          create_host_path: false

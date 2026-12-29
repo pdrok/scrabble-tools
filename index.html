@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <title>Scrabble Rack Finder</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/lexicon-picker.js" defer></script>
+  <script src="/word-result.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead shell lookup-workspace">
+    <span class="masthead-name">Scrabble tools</span>
+    <nav class="tool-nav" aria-label="Scrabble tools">
+      <a href="/" aria-current="page">Rack finder</a>
+      <a href="/dictionary">Word finder</a>
+      <a href="/board">Board solver</a>
+    </nav>
+  </header>
+  <main class="workspace lookup-workspace shell" id="main">
+    <header class="intro">
+      <div><h1>Rack Finder</h1><p>Find words you can make from the tiles in your hand.</p></div>
+      <div class="lexicon-control">
+        <label for="lexicon-select">Word list</label>
+        <select id="lexicon-select" aria-describedby="lexicon-source" disabled>
+          <optgroup label="English"><option value="en-local">English — Local dictionary</option></optgroup>
+        </select>
+        <p id="lexicon-source" class="word-list-source">Local dictionary, edition unverified</p>
+        <p id="lexicon-status" class="search-hint visually-hidden" role="status"></p>
+      </div>
+    </header>
+    <div id="rack-unsupported" role="status" hidden>
+      <p class="result-status" data-state="empty">Rack and pattern searches aren’t available for this word list. You can still check words and find fragments in <a href="/dictionary">Word Finder</a>.</p>
+      <p id="rack-unsupported-reason" class="search-hint"></p>
+    </div>
+    <form class="lookup-form rack-search" id="rack-form" action="/api/words">
+      <div class="search-fields">
+        <div class="search-field">
+          <label for="rack">Your rack</label>
+          <input id="rack" name="rack" type="text" autocomplete="off" autocapitalize="characters"
+            spellcheck="false" enterkeyhint="search" aria-describedby="rack-hint" data-lexicon-language dir="auto"
+            aria-errormessage="rack-error">
+        </div>
+        <button class="primary" id="find-words" type="submit">Find words</button>
+      </div>
+      <p id="rack-error" class="search-error" role="alert"></p>
+      <div class="rack-details">
+        <div class="tiles" aria-hidden="true">
+          <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+          <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+          <span class="tile"></span>
+        </div>
+        <p id="rack-hint" class="search-hint">1–7 tiles. Use <kbd>?</kbd> for a blank (up to two).<span data-blank-only-hint></span></p>
+      </div>
+      <details class="rack-options">
+        <summary>Board pattern and filters</summary>
+        <div class="rack-option-fields">
+          <label for="board-pattern">Board pattern <span>(optional)</span></label>
+          <input type="text" id="board-pattern" name="pattern" autocomplete="off" spellcheck="false"
+            autocapitalize="characters" data-lexicon-language dir="auto" aria-describedby="pattern-hint" aria-errormessage="options-error">
+          <p id="pattern-hint" class="search-hint">Enter the full span; <kbd>_</kbd> is a square to fill. <span id="pattern-example">Try <kbd>C_T</kbd> with rack <kbd>AO</kbd>. </span>Does not check crosswords.</p>
+          <div class="rack-filter-grid" role="group" aria-label="Word filters" aria-describedby="filter-hint">
+            <div>
+              <label for="rack-prefix">Starts with</label>
+              <input type="text" id="rack-prefix" name="prefix" autocomplete="off" spellcheck="false"
+                autocapitalize="characters" data-lexicon-language dir="auto" aria-errormessage="options-error">
+            </div>
+            <div>
+              <label for="rack-suffix">Ends with</label>
+              <input type="text" id="rack-suffix" name="suffix" autocomplete="off" spellcheck="false"
+                autocapitalize="characters" data-lexicon-language dir="auto" aria-errormessage="options-error">
+            </div>
+            <div>
+              <label for="rack-length">Total length</label>
+              <input type="text" id="rack-length" name="length" inputmode="numeric" autocomplete="off"
+                aria-errormessage="options-error">
+            </div>
+          </div>
+          <p id="filter-hint" class="search-hint">Filters narrow results without adding tiles.</p>
+          <label class="check-label"><input type="checkbox" name="seven" value="1" aria-describedby="seven-hint"> Seven-tile plays only</label>
+          <p id="seven-hint" class="search-hint">Blanks count; fixed board letters don’t.</p>
+          <p id="options-error" class="search-error" role="alert"></p>
+        </div>
+      </details>
+    </form>
+
+    <section class="results" id="rack-results" aria-labelledby="results-title">
+      <header class="results-header">
+        <h2 id="results-title">Playable words</h2>
+        <label class="result-sort" for="result-sort">Sort by
+          <select id="result-sort" data-unscored-sort="length">
+            <option value="points">Points</option>
+            <option value="length" selected>Length</option>
+            <option value="az">A–Z</option>
+          </select>
+        </label>
+      </header>
+      <p id="result-status" class="result-status" role="status" data-state="idle">Enter a rack to see its playable words.</p>
+      <p id="pattern-key" class="score-note" hidden>Underlines mark placed tiles; plain letters are fixed.<span id="pattern-score"> Only placed tiles score.</span></p>
+      <p class="score-note" id="rack-score-note" hidden>Tile points only; no board premiums, crosswords, or bingo bonus. Dashed letters are blanks (0 points).</p>
+      <p class="score-note" id="rack-blank-key" hidden>Dashed letters are blanks.</p>
+      <nav class="pagination" id="pattern-pagination" aria-label="Board pattern pages" hidden>
+        <div class="page-buttons">
+          <button type="button" id="pattern-previous">Previous</button>
+          <button type="button" id="pattern-next">Next</button>
+        </div>
+      </nav>
+      <div id="result-groups"></div>
+      <noscript><p>Enable JavaScript to see the results on this page.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

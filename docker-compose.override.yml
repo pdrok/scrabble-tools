@@ -1,0 +1,9 @@
+services:
+  scrabble:
+    volumes:
+      - type: bind
+        source: "${SCRABBLE_LEXICONS_DB:-./lexicons.sqlite}"
+        target: /app/lexicons.sqlite
+        read_only: true
+        bind:
+          create_host_path: false
