@@ -104,9 +104,9 @@ Use locally hosted **Barlow Condensed 600** for short English headings, primary 
 
 ## Layout
 
-- Use the 4/8/12/16/24/32px rhythm and shared container edges. Lookup routes align masthead and content to a 61rem measure; Board Solver takes up to 70rem.
-- At **54rem (864px)** split the board and analysis; below it, show the rack and results below the full-width board and expose a jump to the rack. Only the grid region can pan horizontally. Keep row coordinates sticky and square targets readable.
-- Below **36rem (576px)** shrink the heading one step, place navigation beneath the product name, and stack dictionary fields with the submit across the reading column. Rack and solver forms can retain inline actions when there is room.
+Use the 4/8/12/16/24/32px rhythm. Wide lookup pages pair a 288–352px input panel with results. Rack stacks below 720px and Word Finder stacks below 800px; tablet dictionary fields share a baseline when both are visible. Desktop Board Solver has an up-to-688px board area and adjacent rack and analysis; above 1024×800 the score rail scrolls independently. Below 928px the board centers and the rack and results follow. Only the grid pans horizontally on phones. At narrow widths the four route links reflow into two rows and form controls may stack. The board fits its region above the minimum and has 225 coordinate-addressable cells.
+
+The rules guide uses a system-sans reading column capped at 70ch. Contents sit in a sticky rail when width and height permit, and precede the article on smaller screens. Diagrams use existing board colors and square faces; captions and coordinate tables carry the same information without hue or script.
 
 ## Elevation & Depth
 

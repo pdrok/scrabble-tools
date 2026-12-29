@@ -41,6 +41,7 @@ ASSETS = {
     "/": ("index.html", "text/html"),
     "/dictionary": ("dictionary.html", "text/html"),
     "/board": ("board.html", "text/html"),
+    "/how-to-play": ("how-to-play.html", "text/html"),
     "/board.js": ("board.js", "text/javascript"),
     "/styles.css": ("styles.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
