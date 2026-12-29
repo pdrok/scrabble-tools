@@ -2,14 +2,29 @@
   "schemaVersion": 2,
   "title": "Design System: Scrabble tools",
   "extensions": {
-    "breakpoints": [{"name":"Board split","value":"54rem"},{"name":"Phone forms","value":"36rem"}],
-    "motion": [{"name":"Control colors","value":"100ms","purpose":"Only background and border colors; none with reduced motion."}]
+    "colorMeta": {
+      "accent": {"role":"primary","displayName":"Amber action and readout"},
+      "mint": {"role":"semantic","displayName":"Exact hit"},
+      "fault": {"role":"semantic","displayName":"Invalid or unavailable"},
+      "focus": {"role":"semantic","displayName":"Focus and proposed placement"}
+    },
+    "typographyMeta": {
+      "title": {"displayName":"Barlow Condensed","purpose":"Short English titles, navigation and primary actions."},
+      "body": {"displayName":"System sans","purpose":"Body, inputs, word spellings and tile glyphs, with Unicode fallback."},
+      "score": {"displayName":"Share Tech Mono","purpose":"Scores, ranks, coordinates and tile values."}
+    },
+    "motion": [{"name":"state","value":"120ms","purpose":"Background and border transition on controls; disabled under reduced motion."}],
+    "breakpoints": [{"name":"phone","value":"36rem"},{"name":"rack-split","value":"45rem"},{"name":"word-split","value":"50rem"},{"name":"board-split","value":"58rem"},{"name":"sticky-rail-width","value":"64rem"},{"name":"sticky-rail-height","value":"50rem"}]
   },
   "components": [
-    {"name":"Find words","kind":"button","refersTo":"button-primary","description":"One primary submit per task.","html":"<button class=\"ds-primary\">Find words</button>","css":".ds-primary { min-height: 2.9375rem; padding: .25rem 1rem; border: 1px solid #c9282e; border-radius: .1875rem; background: #c9282e; color: #fff; font: 400 1rem/1.55 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; } .ds-primary:hover { background: #ad2027; } .ds-primary:active { background: #8f181e; } .ds-primary:focus-visible { outline: 2px solid #24578c; outline-offset: 2px; } .ds-primary:disabled { border-color: #dedede; background: #f2f2f2; color: #595959; cursor: default; }"},
-    {"name":"Rack field","kind":"input","refersTo":"input","description":"Visible labels and a distinct focus ring.","html":"<label for=\"ds-rack\">Your rack</label> <input id=\"ds-rack\" class=\"ds-rack\" type=\"text\">","css":".ds-rack { min-height: 2.9375rem; padding-inline: .75rem; border: 1px solid #888; border-radius: .1875rem; background: #fff; color: #444; font: 500 1rem/1.55 'Helvetica Neue', Helvetica, Arial, sans-serif; } .ds-rack:hover { border-color: #595959; } .ds-rack:focus-visible { outline: 2px solid #24578c; outline-offset: 2px; } .ds-rack[aria-invalid=true] { border-color: #9b1d25; }"},
-    {"name":"Rack tile","kind":"custom","refersTo":"tile","description":"Solid letters, dashed blanks and quiet empty slots.","html":"<span class=\"ds-tile\">A</span> <span class=\"ds-tile\" data-blank>?</span> <span class=\"ds-tile\"></span>","css":".ds-tile { box-sizing: border-box; display: inline-grid; width: 2.375rem; aspect-ratio: 1; place-items: center; border: 1px solid #888; border-radius: .1875rem; background: #fff; color: #292929; font: 600 1rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; } .ds-tile[data-blank] { border: 2px dashed #888; background: #f2f2f2; } .ds-tile:empty { border-color: #dedede; background: #f2f2f2; }"},
-    {"name":"Score row","kind":"custom","description":"Spelling and tabular points sit on a shared baseline.","html":"<div class=\"ds-result\"><span>LETTER</span><span>6 pt</span></div>","css":".ds-result { display: flex; justify-content: space-between; align-items: baseline; padding: .25rem .75rem; background: #fff; border-bottom: 1px solid #eee; color: #292929; font: 500 1rem/1.55 'Helvetica Neue', Helvetica, Arial, sans-serif; } .ds-result span + span { color: #595959; font-size: .875rem; font-weight: 400; font-variant-numeric: tabular-nums; }"}
+    {"name":"Primary action","kind":"button","refersTo":"button-primary","description":"Square amber submit with a readable focus outline.","html":"<button class=\"ds-primary\">Solve board</button>","css":".ds-primary{min-height:44px;border:1px solid #f08724;background:#f08724;color:#060405;padding:0 16px;font-weight:600}.ds-primary:hover{background:#ffaa53}.ds-primary:focus-visible{outline:2px solid #4c96ff;outline-offset:2px}"},
+    {"name":"Rack entry","kind":"input","refersTo":"input","description":"Native input with persistent label and visible edge.","html":"<label class=\"ds-field\">Your rack <input value=\"LETTR?\"></label>","css":".ds-field{display:grid;gap:4px;background:#060405;color:#f4e8dc;padding:8px}.ds-field input{min-height:44px;border:1px solid #77655a;background:#0b0607;color:#f4e8dc;padding:0 12px}.ds-field input:focus-visible{outline:2px solid #4c96ff;outline-offset:2px}"},
+    {"name":"Rack faces","kind":"custom","refersTo":"tile","description":"Solid scored letter alongside a dashed zero-point blank.","html":"<div class=\"ds-tiles\"><b>Q<small>10</small></b><b class=\"ds-blank\">?<small>0</small></b></div>","css":".ds-tiles{display:flex;gap:4px;background:#060405;padding:8px}.ds-tiles b{display:grid;place-items:center;position:relative;width:42px;aspect-ratio:1;border:1px solid #77655a;background:#2b241f;color:#f4e8dc}.ds-tiles .ds-blank{border:2px dashed #bbaca4;background:#0b0607}.ds-tiles small{position:absolute;bottom:2px;right:2px;font:11px monospace}"}
   ],
-  "narrative": {"northStar":"Compact work surface","overview":"Use Vital’s regular-weight hierarchy, near-white surfaces, exact control alignment and ruled lists. Put the tool before the styling: input above results on the finders, a board and adjacent score rail on wide screens."}
+  "narrative": {
+    "northStar": "Amber workbench",
+    "overview": "The board and lookup ledgers are the interface, not decoration. A dark ground, condensed headings, and compact, aligned readouts frame actual word-list and board data.",
+    "dos": ["Check state with shape and text as well as hue, native focus order, and narrow board panning.","Keep dictionary spellings in the language of the selected list and use tile scores only when rules exist."],
+    "donts": ["Add theme switching, fictional telemetry, ornament, motion effects, or amber borders around every region.","Replace browser inputs or move spelling, coordinate or score away from their row."]
+  }
 }

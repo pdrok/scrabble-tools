@@ -26,7 +26,7 @@ Find words from a rack or a partial board pattern, check spellings and hooks, an
 
 ## Brand Commitments
 
-A rack-first interface with restrained Scrabble tile styling.
+A board-first workbench with restrained Scrabble tile styling.
 
 ## Accessibility & Inclusion
 

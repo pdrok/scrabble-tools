@@ -1,56 +1,67 @@
 ---
 name: Scrabble tools
-description: A compact, Vital-inspired work surface for local word and board searches.
+description: Dark, board-first word analysis with a warm tile ledger and amber game readouts.
 colors:
-  ground: '#fafafa'
-  surface: '#ffffff'
-  ink: '#292929'
-  text: '#444444'
-  muted: '#595959'
-  rule: '#dedede'
-  row-rule: '#eeeeee'
-  edge: '#888888'
-  subtle: '#f2f2f2'
-  pressed: '#e9e9e9'
-  accent: '#c9282e'
-  accent-hover: '#ad2027'
-  accent-active: '#8f181e'
-  focus: '#24578c'
-  selection: '#eaf1f8'
-  error: '#9b1d25'
-  error-surface: '#fff0f1'
-  board-empty: '#edf0f2'
-  premium-dl: '#d9e7ef'
-  premium-tl: '#c0d8e7'
-  premium-dw: '#f1dedf'
-  premium-tw: '#e5bfc3'
+  ground: '#060405'
+  surface: '#0b0607'
+  panel: '#12090a'
+  ink: '#f4e8dc'
+  text: '#e1d6cd'
+  muted: '#bbaca4'
+  rule: '#392e2d'
+  edge: '#77655a'
+  subtle: '#201817'
+  pressed: '#2c221d'
+  accent: '#f08724'
+  accent-hover: '#ffaa53'
+  accent-active: '#df7e25'
+  mint: '#5ee39b'
+  success-surface: '#092015'
+  fault: '#e31c18'
+  error: '#ff9d93'
+  error-surface: '#250e10'
+  focus: '#4c96ff'
+  selection: '#182434'
+  tile: '#2b241f'
+  board-empty: '#191415'
+  premium-dl: '#192632'
+  premium-tl: '#1e3649'
+  premium-dw: '#35251b'
+  premium-tw: '#4a3223'
 typography:
   title:
-    fontFamily: 'Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif'
-    fontSize: '1.875rem'
-    fontWeight: 400
-    lineHeight: 1.25
-    letterSpacing: normal
+    fontFamily: 'Barlow Condensed, system-ui, sans-serif'
+    fontSize: '2.5rem'
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: '0.055em'
   title-phone:
-    fontSize: '1.625rem'
-    fontWeight: 400
-    lineHeight: 1.25
+    fontFamily: 'Barlow Condensed, system-ui, sans-serif'
+    fontSize: '2rem'
   heading:
-    fontSize: '1.25rem'
-    fontWeight: 400
-    lineHeight: 1.35
+    fontFamily: 'Barlow Condensed, system-ui, sans-serif'
+    fontSize: '1.375rem'
+    fontWeight: 600
+    lineHeight: 1.15
+  group:
+    fontSize: '1.125rem'
   body:
+    fontFamily: 'system-ui, sans-serif'
     fontSize: '1rem'
-    fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.5
   metadata:
     fontSize: '0.875rem'
   caption:
     fontSize: '0.75rem'
+  score:
+    fontFamily: 'Share Tech Mono, ui-monospace, monospace'
+    fontSize: '1rem'
+    fontWeight: 400
+    lineHeight: 1.25
   tile-value:
-    fontSize: '0.625rem'
+    fontSize: '0.6875rem'
 rounded:
-  control: '0.1875rem'
+  square: '0px'
 spacing:
   xs: '0.25rem'
   sm: '0.5rem'
@@ -61,35 +72,35 @@ spacing:
 components:
   button-primary:
     backgroundColor: '{colors.accent}'
-    textColor: '{colors.surface}'
-    rounded: '{rounded.control}'
-    height: '2.9375rem'
+    textColor: '{colors.ground}'
+    rounded: '{rounded.square}'
+    height: '2.75rem'
   input:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.text}'
-    rounded: '{rounded.control}'
-    height: '2.9375rem'
+    rounded: '{rounded.square}'
+    height: '2.75rem'
   tile:
-    backgroundColor: '{colors.surface}'
+    backgroundColor: '{colors.tile}'
     textColor: '{colors.ink}'
-    rounded: '{rounded.control}'
+    rounded: '{rounded.square}'
 ---
 
 # Design System: Scrabble tools
 
 ## Overview
 
-**Compact work surface.** Use Vital’s regular-weight hierarchy, near-white surfaces, exact control alignment and ruled lists. Put the tool before the styling: input above results on the finders, a board and adjacent score rail on wide screens. The active tool and the main submit have restrained red cues. The rest of the affordances use shape, text, and neutral contrast.
+**Amber workbench.** The board and lookup ledgers are the interface, not decoration. A dark ground, condensed headings, and compact, aligned readouts frame actual word-list and board data.
 
-References: [Vital](https://vitalcss.com/), [Get Started](https://vitalcss.com/get-started/), [Components](https://vitalcss.com/components/), [Layouts](https://vitalcss.com/layouts/), and [Doximity’s source](https://github.com/doximity/vital). The live components use 17px/28.9px body, 34px and 25.5px regular headings, approximately 47–48px form controls, and roughly 2.6px corners. The app uses a denser 16px/24.8px body, 30px/37.5px title (26px on phones), 20px/27px section headings, and 47px main controls. Keep the app CSS native: do not vendor the Apache-2.0 compiled file. Its global normalization and outline suppression, grid/header/hero classes, and legacy browser rules would require large overrides for the board, responsive forms and focus behavior. The demo banner and marketing layout are not references for app chrome.
+Reference: Soham Waychal’s [Evangelion UI](https://www.ff.bio/ui/evangelion), its [Theming](https://www.ff.bio/ui/evangelion/docs/theming), [Installation](https://www.ff.bio/ui/evangelion/docs/installation), [Typeset](https://www.ff.bio/ui/evangelion/typeset), and [MIT component registry](https://www.ff.bio/r/eva-ui.json). Original supplies palette, type and solid primary actions; Modern supplies framing restraint; Mono is the test that states still read in grayscale. The rendered square controls and tightly ruled tables informed the layout. App HTML, CSS and JavaScript are original native implementations; no registry source, branding, demo art or effects are shipped.
 
 ## Colors
 
-Gray text on a near-white field, charcoal for headings and letters, and white for inputs, entered tiles and score ledgers. Use the accent only for submit, current navigation and native selection marks; blue focus, previews and exact success are separate from red validation. Use the control edge for actionable boundaries and the lighter row rule for grouping. Board letter premiums are blue and word premiums rose, each printed as DL, TL, DW or TW; the quieter ordinary cell is neutral. Never rely on a hue to identify a square, blank, or interaction state.
+Near-black ground, warmer panels and ink make the work surface. Amber is for primary actions, active navigation, selected board coordinates and scores. Mint is for a positive exact verdict; light fault text and vermilion edges are reserved for errors. Blue is for keyboard focus and move previews; a plus and text identify previews independently of blue. Use neutral rules and a higher-contrast edge for actionable controls. Premium colors supplement the printed DL, TL, DW and TW codes; they never replace them.
 
 ## Typography
 
-Use one local stack for UI and board: Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif. Regular headings and labels carry hierarchy through size and spacing; medium word faces and semibold tile letters remain easy to pick out. Use 14px for score and helper roles, 12px for provenance and board coordinates, and 10px only for the value printed inside a board tile. Right-align tabular scores and use tabular figures for ranks, coordinates and tile values. No downloaded fonts, separate display face, or tracking treatment.
+Use locally hosted **Barlow Condensed 600** for short English headings, primary actions and navigation, and **Share Tech Mono 400** for scores, coordinates and values. Keep body, form text, result spellings and tile glyphs in the system sans stack for readable letters and multilingual fallback. Do not uppercase result spellings in CSS. Use tabular figures, right-aligned scores and bidi-isolated spelling spans. The Latin WOFF2 files use `font-display: swap`; [Barlow](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) and [Share Tech Mono](https://github.com/google/fonts/tree/main/ofl/sharetechmono) each ship with their verbatim SIL OFL 1.1 notice in `fonts/`.
 
 ## Layout
 
@@ -99,22 +110,22 @@ Use one local stack for UI and board: Helvetica Neue, Helvetica, Arial, Liberati
 
 ## Elevation & Depth
 
-Flat at rest; rules and fill changes distinguish state. No ornamental shadows. A 100ms control-color change is disabled when reduced motion is requested. Nothing animates position, scale, or layout.
+Flat surfaces; no glow, texture or gradient. Control fills and edges change over 120ms; reduced motion removes these transitions. Keyboard focus appears immediately. Preview is a persistent state until cleared, not an animation.
 
 ## Shapes
 
-Use 3px corners and 1px borders on standard controls. Square slots stay stable as letters enter or clear; a 2px dash marks a blank. Blue 2px keyboard rings sit outside controls; board focus is inset so the panning region cannot clip it.
+Square controls with one-pixel boundaries and 44px minimum height at the default root size. Focus uses an offset two-pixel ring except inside the board, where it is inset. Board tiles use a solid face, dash for an assigned blank, and plus for proposed placement. A corner mark and inset frame show the selected square independently of its face.
 
 ## Components
 
-- **Navigation:** native links in DOM order, with underline and `aria-current` for the current tool, and a visible-on-focus skip link.
-- **Forms:** one red submit per page, persistent labels and adjacent guidance/errors, native radio/checkbox/select and disclosure, visible hover/active/disabled and keyboard states. Controls have 47px main or 44px compact minimum height at default font size.
-- **Results:** white ledgers with fine horizontal separators, distinct result groups and right-aligned scores. Live feedback differentiates idle, loading, no matches, exact verdicts and failure. Pager controls keep labeled native navigation. Underlines show added letters and dashed marks identify blanks.
-- **Board:** prioritize the grid, with editing controls above it and solve beside the rack. Show entered tiles with a solid face and value, previews with a blue border and plus, and blanks with dashed edges and zero values. Focus and selection are distinct; result buttons expose pressed state. Show word, coordinate/direction and score together, with tile placement and scoring breakdown below. A preview never changes the entered position. Keep the view/back/clear paths.
+- **Forms and navigation:** Native controls, persistent labels, an amber main action, neutral secondary controls, checks and radios with native marks, and a skip link. Word lookup modes are a native radio group with a visible selection line. Invalid fields receive an error message, not red alone.
+- **Rack:** Seven stable cells, explicit question mark and dashed edge for blanks. Values appear only for scored lists, sourced from current game metadata; a description on the input exposes the values to assistive technology.
+- **Lookup ledger:** Preserve list order and source spellings. Show points when applicable, with actual length and blank usage under the spelling. Underline added letters and outline assigned blanks with dashes. Exact hits, misses, loading and errors have distinct text.
+- **Board and move ledger:** Grid coordinates and premium codes are always textual. Occupied tiles carry their face value; existing and proposed blanks each retain a dash and zero. Moves retain rank, spelling, start/direction, total and actual score breakdown. The selected move has a border, pressed state and a separate preview summary. View/back/clear controls never commit a move.
 
 ## Do's and Don'ts
 
-- Do use measured Vital proportions as a reference, not a reason to copy its weak control borders, focus resets, or narrow demo overflow.
-- Do test native keyboard order and visible focus, actual rendered fonts, reduced motion, touch and root overflow at desktop, tablet and phone widths.
-- Don't reintroduce ivory, cream, beige, forest, gold, serif headings, wood effects, ornamental typography, gradients, marketing-scale banners, or idle panels that take space from results.
-- Don't let row labels detach from their input or score, or use color alone to signal status.
+- Do check state with shape and text as well as hue, native focus order, and narrow board panning.
+- Do keep dictionary spellings in the language of the selected list and use tile scores only when rules exist.
+- Don't add theme switching, fictional telemetry, ornament, motion effects, or amber borders around every region.
+- Don't replace browser inputs or move spelling, coordinate or score away from their row.

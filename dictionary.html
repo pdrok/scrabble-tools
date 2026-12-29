@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#060405">
   <title>Word Finder · Scrabble Tools</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
@@ -33,6 +33,8 @@
         <p id="lexicon-status" class="search-hint visually-hidden" role="status"></p>
       </div>
     </header>
+    <div class="lookup-layout">
+    <div class="word-controls work-panel">
     <form class="lookup-form dictionary-search" id="dictionary-form" action="/api/dictionary">
       <fieldset class="dictionary-mode">
         <legend>Lookup mode</legend>
@@ -71,6 +73,7 @@
       </div>
     </div>
 
+    </div>
     <section class="results dictionary-results" aria-labelledby="dictionary-results-title">
       <header class="results-header">
         <h2 id="dictionary-results-title">Dictionary matches</h2>
@@ -100,6 +103,7 @@
       <div id="dictionary-groups"></div>
       <noscript><p>Enable JavaScript to see the results on this page.</p></noscript>
     </section>
+    </div>
   </main>
 </body>
 </html>

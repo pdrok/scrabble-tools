@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#060405">
   <title>Board Solver · Scrabble Tools</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
@@ -53,15 +53,15 @@
           <button type="button" id="mark-blank" aria-pressed="false">Mark as blank</button>
           <label class="direction-control" for="entry-direction">Advance <select id="entry-direction"><option>Across</option><option>Down</option></select></label>
         </div>
-        <p id="board-help" class="board-help">Select a square or use arrow keys. Type to place; Shift + letter places a blank, Delete erases.</p>
-        <div class="preview-line">
-          <p id="preview-status" class="board-help" role="status"></p>
-          <a id="back-to-plays" href="#board-results-title" hidden>Back to plays</a>
-        </div>
         <p id="board-init" class="result-status" role="status" data-state="loading">Loading the board…</p>
         <div class="board-scroll" hidden>
           <table class="scrabble-board" id="board-grid" role="grid" aria-label="Scrabble board" aria-describedby="board-help"></table>
         </div>
+        <div class="preview-line">
+          <p id="preview-status" class="board-help" role="status"></p>
+          <a id="back-to-plays" href="#board-results-title" hidden>Back to plays</a>
+        </div>
+        <p id="board-help" class="board-help">Select a square or use arrow keys. Type to place; Shift + letter places a blank, Delete erases.</p>
         <p class="board-pan board-help">Swipe sideways for more columns.</p>
         <div class="board-key" aria-label="Board key">
           <span><b class="premium-key dl">DL</b> Double letter</span><span><b class="premium-key tl">TL</b> Triple letter</span>
@@ -71,15 +71,19 @@
         <noscript><p>Enable JavaScript to enter tiles and solve the board.</p></noscript>
       </section>
       <div class="board-sidebar">
-        <form class="lookup-form board-rack-form" id="board-form">
+        <form class="lookup-form board-rack-form work-panel" id="board-form">
           <div class="search-fields">
             <div class="search-field">
               <label for="board-rack">Your rack</label>
-              <input id="board-rack" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" data-lexicon-language dir="auto" aria-describedby="board-rack-hint" aria-errormessage="board-error" enterkeyhint="go">
+              <input id="board-rack" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" data-lexicon-language dir="auto" aria-describedby="board-rack-hint board-tile-summary" aria-errormessage="board-error" enterkeyhint="go">
             </div>
             <button class="primary" type="submit" id="solve-board" disabled>Solve board</button>
           </div>
-          <p id="board-rack-hint" class="search-hint">1–7 tiles. Up to two <kbd>?</kbd> blanks. Leave the grid empty for an opening move.<span data-blank-only-hint></span></p>
+          <div class="rack-details">
+            <div class="tiles" aria-hidden="true"></div>
+            <p class="tile-summary visually-hidden" id="board-tile-summary"></p>
+            <p id="board-rack-hint" class="search-hint">1–7 tiles. Up to two <kbd>?</kbd> blanks. Leave the grid empty for an opening move.<span data-blank-only-hint></span></p>
+          </div>
         </form>
         <section class="results board-results" aria-labelledby="board-results-title">
           <header class="results-header">
